@@ -1,0 +1,14 @@
+node_modules/
+client/node_modules/
+client/dist/
+
+# Runtime data (per game master, not committed)
+server/data/state.json
+server/data/uploads/
+server/data/exports/
+
+# Logs / env
+*.log
+.env
+.DS_Store
+Thumbs.db
