@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Control · IFS Mini Carnival</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <h1 id="gameNameHeading">🎛️ Control</h1>
+    <div class="row wrap" style="gap: 10px">
+      <span class="pill"><span class="dot on"></span>💾 Saved to this browser</span>
+      <a class="btn ghost" href="monitor.html" target="_blank" rel="noopener">🖥️ Open Monitor</a>
+      <a class="back-link" href="index.html">← Home</a>
+    </div>
+  </div>
+
+  <div class="control-grid">
+    <!-- ---------------- Left: setup ---------------- -->
+    <div class="stack">
+      <div class="card">
+        <p class="section-title">Game setup</p>
+        <div class="stack" style="gap: 14px">
+          <div class="field">
+            <label>Game name</label>
+            <input class="input" id="gameNameInput" placeholder="e.g. Ring Toss" />
+          </div>
+
+          <div class="field">
+            <label>Scoring type</label>
+            <div class="seg">
+              <button id="scoreModeBtn">🎯 Highest score</button>
+              <button id="timeModeBtn">⏱️ Least time</button>
+            </div>
+          </div>
+
+          <div class="toggle" id="tieToggleWrap">
+            <div class="track" id="tieToggle">
+              <div class="knob"></div>
+            </div>
+            <div>
+              <div style="font-weight: 700">Time breaks ties</div>
+              <div class="muted" style="font-size: 12px">
+                Track time too; faster player wins on equal scores.
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Poster / background (optional)</label>
+            <div class="poster-preview" id="posterPreview">No poster uploaded</div>
+            <div class="row" style="margin-top: 8px">
+              <input type="file" accept="image/*" id="posterFileInput" style="display: none" />
+              <button class="btn" id="posterUploadBtn">Upload poster</button>
+              <button class="btn ghost" id="posterRemoveBtn" style="display: none">Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="timingCard" style="display: none">
+        <p class="section-title">Timing</p>
+        <p class="muted" style="margin: 0; font-size: 14px">
+          Each player has their own <b>▶ Start / ⏹ Stop</b> stopwatch on their
+          row — no need to pick from a list. Stop writes the time to that
+          player. Use the ✏️ button on a row to fix a time by hand.
+        </p>
+      </div>
+
+      <div class="card">
+        <p class="section-title">Danger zone</p>
+        <div class="row wrap">
+          <button class="btn danger" id="clearPlayersBtn">Clear players</button>
+          <button class="btn danger" id="resetGameBtn">Reset game</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------------- Right: players + winner ---------------- -->
+    <div class="stack">
+      <div class="card">
+        <div class="row spread" style="margin-bottom: 12px">
+          <p class="section-title" id="playersCount" style="margin: 0">Players (0)</p>
+          <button class="btn ghost" id="exportCsvBtn">⬇ Export CSV</button>
+        </div>
+
+        <div class="row" style="margin-bottom: 14px">
+          <input class="input" style="flex: 1" id="newPlayerName" placeholder="New player name" />
+          <button class="btn primary" id="addPlayerBtn">+ Add</button>
+        </div>
+
+        <div class="players" id="playersList"></div>
+      </div>
+
+      <div class="card">
+        <p class="section-title">Finish &amp; announce</p>
+        <div id="finishBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/format.js"></script>
+<script src="js/store.js"></script>
+<script src="js/control.js"></script>
+</body>
+</html>

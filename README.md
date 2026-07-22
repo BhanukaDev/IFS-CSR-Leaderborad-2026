@@ -11,6 +11,12 @@ their own laptop**. One laptop = one game.
 Both views stay in sync in real time (via a tiny Node server), and all results
 are saved to disk so nothing is lost if a browser is closed by accident.
 
+> **No Node installed? Use `webapp/` instead.** It's a zero-install version
+> of this same app — no Node, no server, no build step. Just zip the
+> `webapp` folder, unzip it on any laptop, and double-click `index.html`.
+> See [`webapp/README.md`](webapp/README.md) for details. The rest of this
+> README covers the original Node/server version below.
+
 ---
 
 ## Game types

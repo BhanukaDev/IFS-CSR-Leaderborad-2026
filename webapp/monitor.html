@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Monitor · IFS Mini Carnival</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="monitor">
+  <div class="monitor-bg" id="monitorBg" style="display: none"></div>
+
+  <div class="monitor-inner">
+    <div class="monitor-header">
+      <div class="monitor-sub">IFS Mini Carnival · Live Leaderboard</div>
+      <h1 class="monitor-title" id="monitorTitle">Game</h1>
+      <div class="muted" id="monitorModeText">Highest score wins</div>
+    </div>
+
+    <div class="board" id="board"></div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="conn">
+    <span class="pill"><span class="dot on" id="connDot"></span><span id="connText">Synced</span></span>
+  </div>
+</div>
+
+<script src="js/format.js"></script>
+<script src="js/store.js"></script>
+<script src="js/monitor.js"></script>
+</body>
+</html>
