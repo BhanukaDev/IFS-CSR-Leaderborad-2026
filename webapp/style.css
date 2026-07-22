@@ -418,7 +418,6 @@ select.input {
 
 /* Per-player stopwatch */
 .ptime {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -444,24 +443,17 @@ select.input {
   padding: 8px 14px;
 }
 .time-editor {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 6;
-  background: var(--bg-2);
+  width: 100%;
+  background: rgba(0, 0, 0, 0.25);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 12px;
-  box-shadow: var(--shadow);
+  padding: 10px 12px;
   display: flex;
-  flex-direction: column;
+  align-items: flex-end;
+  flex-wrap: wrap;
   gap: 10px;
 }
-.time-editor .te-row {
-  display: flex;
-  gap: 8px;
-}
-.time-editor .te-row label {
+.time-editor label {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -473,11 +465,6 @@ select.input {
 }
 .time-editor .mini-input {
   width: 68px;
-}
-.time-editor .te-actions {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
 }
 
 .icon-btn {
@@ -630,6 +617,113 @@ select.input {
   color: var(--text-dim);
   font-size: 22px;
   margin-top: 60px;
+}
+
+/* Pre-game title card (shown before "Start Monitoring" is clicked) */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+}
+.intro-screen.show {
+  display: grid;
+  animation: overlay-fade-in 0.4s ease both;
+}
+
+/* Soft floating glow orbs drifting behind the title card */
+.intro-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.intro-orbs span {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.35), transparent 70%);
+  filter: blur(10px);
+  animation: orb-float 11s ease-in-out infinite;
+}
+.intro-orbs span:nth-child(1) {
+  top: 8%;
+  left: 10%;
+}
+.intro-orbs span:nth-child(2) {
+  top: 58%;
+  left: 76%;
+  width: 280px;
+  height: 280px;
+  animation-delay: 1.8s;
+  background: radial-gradient(circle, rgba(255, 213, 74, 0.25), transparent 70%);
+}
+.intro-orbs span:nth-child(3) {
+  top: 74%;
+  left: 14%;
+  width: 180px;
+  height: 180px;
+  animation-delay: 3.6s;
+}
+.intro-orbs span:nth-child(4) {
+  top: 12%;
+  left: 78%;
+  width: 200px;
+  height: 200px;
+  animation-delay: 5.4s;
+  background: radial-gradient(circle, rgba(255, 213, 74, 0.2), transparent 70%);
+}
+.intro-orbs span:nth-child(5) {
+  top: 40%;
+  left: 46%;
+  width: 260px;
+  height: 260px;
+  animation-delay: 2.7s;
+  opacity: 0.6;
+}
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(24px, -30px) scale(1.12);
+  }
+}
+
+.intro-title {
+  position: relative;
+  font-size: clamp(40px, 9vw, 110px);
+  font-weight: 900;
+  line-height: 1.05;
+  margin: 14px 0 20px;
+  background: linear-gradient(120deg, #fff, var(--brand-glow), #fff);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 6px 40px rgba(132, 39, 226, 0.6);
+  animation: name-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both,
+    title-shimmer 4.5s linear 0.7s infinite;
+}
+@keyframes title-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: -220% 50%;
+  }
+}
+.intro-mode {
+  position: relative;
+  margin-bottom: 30px;
+  font-size: clamp(16px, 2.4vw, 22px);
+  animation: label-fade 0.4s ease 0.35s both;
 }
 
 /* Winner overlay */

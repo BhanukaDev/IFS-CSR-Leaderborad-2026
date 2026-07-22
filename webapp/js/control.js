@@ -207,15 +207,11 @@
     const ms = total % 1000;
     return `
       <div class="time-editor">
-        <div class="te-row">
-          <label>min<input class="mini-input" type="number" min="0" max="999" value="${mm}" data-action="te-mm" data-id="${p.id}" /></label>
-          <label>sec<input class="mini-input" type="number" min="0" max="59" value="${ss}" data-action="te-ss" data-id="${p.id}" /></label>
-          <label>ms<input class="mini-input" type="number" min="0" max="999" value="${ms}" data-action="te-ms" data-id="${p.id}" /></label>
-        </div>
-        <div class="te-actions">
-          <button class="btn ghost" data-action="te-clear" data-id="${p.id}">Clear</button>
-          <button class="btn primary" data-action="te-done" data-id="${p.id}">Done</button>
-        </div>
+        <label>min<input class="mini-input" type="number" min="0" max="999" value="${mm}" data-action="te-mm" data-id="${p.id}" /></label>
+        <label>sec<input class="mini-input" type="number" min="0" max="59" value="${ss}" data-action="te-ss" data-id="${p.id}" /></label>
+        <label>ms<input class="mini-input" type="number" min="0" max="999" value="${ms}" data-action="te-ms" data-id="${p.id}" /></label>
+        <button class="btn ghost" data-action="te-clear" data-id="${p.id}">Clear</button>
+        <button class="btn primary" data-action="te-done" data-id="${p.id}">Done</button>
       </div>`;
   }
 
